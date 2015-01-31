@@ -1,0 +1,35 @@
+This list assumes you understand the basics of [GameObjects](http://docs.unity3d.com/Manual/GameObjects.html) and [Components](http://docs.unity3d.com/Manual/TheGameObject-ComponentRelationship.html) in Unity. 
+
+###GameController
+This is the overarching controller script for the entire game, or at least the actual gameplay part. It controls the essentials for the game, from the number of lives each player has to the number of rounds needed to win.
+
+Requires: 2 PlayerFieldControllers, 1 Guardian GameObject (planned)
+Defines: Winning Score, Player Lives, Player's Current Score, Time for each round.
+Objects that depend on it: GUI Elements(Score Indicators, Timer), EnemyManager
+
+##PlayerFieldController
+This is an individual field a player moves/plays in. Behind the scenes, this controls everything about the area the Player is located in. It spawns all bullets, enemies, etc. that appear in that field. That includes the special attacks made by the other player. Almost all position calculations done by it are relative to the area it represents on a normalized scale. For example, the position that corresponds to the bottom-left corner of the Camera viewing the field can be represented as (0.0, 0.0) and (1.0,1.0) is the top-right.
+
+Ex. (0.34, 0.7) is on the upper left, but isn't at the edge. and (0.9, 1.1) is above the top of the screen by 10% of the screen, and is 10% from the right edge of the screen.
+
+Requires: 1 Camera, 1 ProjectilePool
+Defines: the absolute positioning of most elements in the game (player, bullets, etc.), Player Spawn location.
+Objects that depend on it: the Player object, the other player's field, the GameController
+
+##Avatar/Characters
+This is the actual Player object. By itself it doesn't do anything, it requires a PlayerFieldController to define the space it moves about in, and a subclass of PlayerAgent to control its movements and actions. (Currently only ControlledAgent is implemented). 
+
+A PlayerAgent is a generic way to implement the way the player is controlled. ControlledAgent relays the input from a controller or the keyboard. The planned AIAgent is unimplemented at the moment, but is created with the possibility of AI/single-player in mind.
+
+These are spawned in using prefabs handed to the GameController from the currently non-existent character select screen. The current workaround for the lack thereof is a TestSpawnPlayer script that spawns two specified characters.
+
+Each character is defined by an object with the Avatar script attached.
+
+Requires: BoxCollider2D, SpriteRenderer, Rigidbody2D, AttackPatternScripts
+Defines: character movement speed, shot behavior, charging behavior
+Objects that depend on it: MovementBoundaries
+
+##AttackPattern
+AttackPattern is the abstract superclass to all bullet patterns. These are programmed manually, but can be created to exhibit more dynamic behavior. 
+
+Use TargetField.SpawnProjectile() to fire bullets.
