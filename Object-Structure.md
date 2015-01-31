@@ -39,6 +39,8 @@ These are both the player's shots as well as the enemy's/other player's bullets.
 
 These are pre-spawned en-masse at the start of the match, and is edited to match a ProjectilePrefab object when fired. Think of them as empty skeletons that ProjectilePrefabs are used to fill.
 
+Each Projectile has a LinearVelocity and a AngularVelocity accessible in the code. LinearVelocity determines how many in-game distance units the projectile will travel in 1 second. AngularVelocity determines how many degrees it will rotate in one second. If AngularVelocity is left at 0, and LinearVelocity is not 0, the bullet will travel in a straight line. If AngularVelocity is not zero, the bullet will follow a curved movement pattern. Changing these two values over time can cause the bullet to accelerate or decelerate, and control the overall trajectory of the bullet.
+
 ##ProjectilePrefab
 Each ProjectilePrefab is created to define a certain kind of bullet. Each ProjectilePrefab has a SpriteRenderer, a BoxCollider2D or CircleCollider2D, and a Transform.
 
