@@ -33,3 +33,19 @@ Objects that depend on it: MovementBoundaries
 AttackPattern is the abstract superclass to all bullet patterns. These are programmed manually, but can be created to exhibit more dynamic behavior. 
 
 Use TargetField.SpawnProjectile() to fire bullets.
+
+##Projectile
+These are both the player's shots as well as the enemy's/other player's bullets. Most developers will not touch this script at all, it's all handled by the backend coding.
+
+These are pre-spawned en-masse at the start of the match, and is edited to match a ProjectilePrefab object when fired. Think of them as empty skeletons that ProjectilePrefabs are used to fill.
+
+##ProjectilePrefab
+Each ProjectilePrefab is created to define a certain kind of bullet. Each ProjectilePrefab has a SpriteRenderer, a BoxCollider2D or CircleCollider2D, and a Transform.
+
+Bullets use a special shader coded by James. It tints the gray parts of any Sprite with the SpriteRenderer's color, but keeps both black and white. The more gray it is the heavier the hue.
+
+The SpriteRenderer determines the color and the sprite used for the bullet.
+
+The Collider determines the hitbox size and hitbox location for the bullet. To keep it computationally sound, only 2D Box and Circle Colliders can be used.
+
+The Transform determines the scale of the scale of the bullet. The higher the X/Y scale, the bigger the bullet is. However,  for the sake of optimization, it is generally good to keep scale at (1,1,1).
