@@ -1,4 +1,4 @@
-#Welcome to the Dogfight wiki!
+Welcome to the Dogfight wiki!
 
 #Getting Started
 * Object Structure
